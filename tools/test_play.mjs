@@ -1,6 +1,6 @@
 // Plays all 80 words in a phone-sized Chrome. Run: node tools/test_play.mjs <url> <folder for screenshots>
 import { chromium } from '/Users/hansstam/.claude/skills/gstack/node_modules/playwright-core/index.mjs';
-const [url, out] = process.argv.slice(2);
+const [url, out, count = 80] = process.argv.slice(2); // optional: how many words to play
 const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
 const p = await ctx.newPage(), errors = [];
@@ -42,13 +42,13 @@ console.log('first word, strokes:', await write('03play')); await p.waitForTimeo
 await answer(); await p.waitForTimeout(300); await shot('05result');
 await p.click('#card-x'); await p.waitForTimeout(200); await shot('06station');
 let total = 0; const t0 = Date.now();
-for (let i = 1; i < 80; i++) {
+for (let i = 1; i < +count; i++) {
   if (await p.isVisible('#card')) await p.click('#card-x');
   await p.click('[data-home]'); await p.waitForSelector('#menu:not([hidden])');
   await p.click(`[data-s="${Math.floor(i / 10)}"]`); await p.click(`[data-w="${i}"]`); await p.click('#c-btns .btn'); await p.waitForTimeout(80);
   total += await write(i === 46 ? '07thanks' : null); await answer();
 }
-console.log('79 words, strokes:', total, 'seconds:', Math.round((Date.now() - t0) / 1000));
+console.log('other words, strokes:', total, 'seconds:', Math.round((Date.now() - t0) / 1000));
 await shot('08last'); await p.click('#card-x'); await p.click('#test'); await p.waitForTimeout(200); await shot('09test');
 for (let k = 0; k < 10; k++) {
   await p.evaluate(() => {
