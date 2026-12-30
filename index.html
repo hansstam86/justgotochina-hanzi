@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zǒu! 走 · Learn everyday Chinese characters before you go</title>
+<meta name="description" content="A free music game for your first trip to China. Trace 80 everyday Chinese characters and words on the beat: exit, toilet, not spicy, how much. Works offline.">
+<meta name="theme-color" content="#15211d">
+<link rel="canonical" href="https://hanzi.justgotochina.com/">
+<meta property="og:title" content="Zǒu! 走 · Learn to read China before you land">
+<meta property="og:description" content="Trace 80 everyday Chinese words on the beat. Free, on your phone, works offline.">
+<meta property="og:image" content="https://hanzi.justgotochina.com/og.png">
+<meta property="og:url" content="https://hanzi.justgotochina.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zǒu! 走">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/sg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="menu" class="screen">
+  <header class="mast">
+    <p class="small"><a href="https://justgotochina.com/">just go to china</a></p>
+    <h1><span lang="zh-CN" class="zh">走</span> Zǒu!</h1>
+    <p class="lede">Your first trip to China is easier when you can read the signs. Write 80 everyday words to the beat, one metro stop at a time.</p>
+    <button class="btn red" id="go" type="button"></button>
+    <p class="tally" id="tally"></p>
+  </header>
+  <ol class="line" id="line"></ol>
+  <footer>
+    <details><summary>How to play</summary>
+      <p>Put your finger on the red dot and follow the stroke. Lift when the ring closes, on the beat. Your streak brings in more music.</p>
+      <p>You write each word three times: first with a guide, then with a faint outline, then from memory. Long words take two rounds. If you get stuck, the outline comes back.</p>
+      <p>No need to rush. A slow stroke never counts against you. On a computer, use the mouse, or press space to write a stroke.</p></details>
+    <details><summary>Play without internet</summary>
+      <p id="offline">Open the game once at home and it is saved on your phone. It then works on the plane and in China, without a VPN.</p>
+      <p>To put it on your home screen: on iPhone tap Share, then “Add to Home Screen”. On Android open the browser menu, then “Install app”.</p></details>
+    <details><summary>Tones in ten seconds</summary>
+      <p>The same sound means different things depending on your voice. <b class="t1">mā</b> stays high. <b class="t2">má</b> rises, like asking “what?”. <b class="t3">mǎ</b> dips low. <b class="t4">mà</b> falls, like “stop!”. <b class="t0">ma</b>, without a mark, is short and light.</p></details>
+    <details><summary>Credits</summary>
+      <p>Made by <a href="https://justgotochina.com/">just go to china</a>. Inspired by <a href="https://guv.sh/gongchang/" rel="noopener">Gongchang</a>, the factory-words game by the guv team.</p>
+      <p>Voices: Yue Tan and Chen Wang, from <a href="https://github.com/hugolpz/audio-cmn" rel="noopener">Audio-CMN</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, trimmed and levelled; five words are joined from single syllables. Stroke data: <a href="https://github.com/skishore/makemeahanzi" rel="noopener">Make Me a Hanzi</a> via hanzi-writer-data, <a href="licenses/ARPHICPL.TXT">Arphic Public License</a>. Font: Space Grotesk, <a href="licenses/SpaceGrotesk-OFL.txt">OFL</a>.</p>
+      <p>No account, no ads, no tracking. Your progress stays on this device. <button class="link" id="reset" type="button">Erase my progress</button></p></details>
+  </footer>
+</main>
+
+<main id="station" class="screen" hidden>
+  <header class="bar"><button class="ic" data-home type="button" aria-label="Back to the line">←</button><div><h2 id="st-en"></h2><p id="st-zh" lang="zh-CN"></p></div></header>
+  <ul class="words" id="words"></ul>
+  <div class="sticky"><button class="btn red" id="test" type="button"></button></div>
+</main>
+
+<main id="play" class="screen" hidden>
+  <header class="hud">
+    <button class="ic" id="quit" type="button" aria-label="Stop">×</button>
+    <div class="now"><p class="zh" id="h-zh" lang="zh-CN"></p><p id="h-py"></p></div>
+    <button class="ic" id="mute" type="button" aria-label="Music on or off" aria-pressed="true">♫</button>
+  </header>
+  <div class="paper" id="paper"><canvas id="cv" aria-label="Writing area"></canvas></div>
+  <p class="judge" id="judge" role="status"></p>
+  <div class="foot"><span id="round"></span><span class="beat" id="beat"><i></i><i></i><i></i><i></i></span><span id="streak"></span></div>
+</main>
+
+<main id="card" class="screen" hidden>
+  <header class="bar"><button class="ic" id="card-x" type="button" aria-label="Back">←</button><p id="c-pos"></p></header>
+  <section class="card" id="c-body"></section>
+  <div class="sticky" id="c-btns"></div>
+</main>
+<noscript><p style="padding:24px">This game needs JavaScript.</p></noscript>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
