@@ -49,7 +49,7 @@ export const STATIONS = [
     ['电梯', 'diàn tī', 'lift, elevator', '“Electric stairs”.'],
     ['安全', 'ān quán', 'safe, safety', '安全出口, in green, is the emergency exit.'],
   ] },
-  { id: 'hello', zh: '你好', en: 'Being polite', sub: 'Ten words that open doors', bpm: 100, words: [
+  { id: 'hello', zh: '你好', en: 'Being polite', sub: 'Ten useful words', bpm: 100, words: [
     ['我', 'wǒ', 'I, me', 'Point at yourself and say it.'],
     ['好', 'hǎo', 'good, okay', 'A woman and a child. Also how you say “okay, deal”.'],
     ['请', 'qǐng', 'please', 'Starts polite signs: 请 plus what they want you to do.'],
@@ -61,7 +61,7 @@ export const STATIONS = [
     ['再见', 'zài jiàn', 'goodbye', '“See you again”.'],
     ['对不起', 'duì bu qǐ', 'sorry', 'For real apologies. To squeeze past someone, say 不好意思.'],
   ] },
-  { id: 'food', zh: '吃饭', en: 'Eating', sub: 'Read the menu, avoid surprises', bpm: 104, words: [
+  { id: 'food', zh: '吃饭', en: 'Eating', sub: 'Read the menu', bpm: 104, words: [
     ['吃', 'chī', 'eat', 'The mouth (口) on the left tells you what it is about.'],
     ['肉', 'ròu', 'meat', 'Just 肉 on a menu usually means pork.'],
     ['牛', 'niú', 'cow', '牛肉 is beef.'],
@@ -73,7 +73,7 @@ export const STATIONS = [
     ['米饭', 'mǐ fàn', 'cooked rice', 'Often not served until you ask for it.'],
     ['辣', 'là', 'spicy', '不辣 (bú là) is “not spicy”. In Sichuan, take that as a promise nobody made.'],
   ] },
-  { id: 'paying', zh: '付钱', en: 'Paying', sub: 'Prices, bargains, QR codes', bpm: 108, words: [
+  { id: 'paying', zh: '付钱', en: 'Paying', sub: 'Prices and QR codes', bpm: 108, words: [
     ['元', 'yuán', 'yuan (on price tags)', 'The currency as it is written: 20元.'],
     ['块', 'kuài', 'yuan (spoken)', 'What people really say: 二十块, twenty “bucks”.'],
     ['买', 'mǎi', 'buy', 'Third tone: the voice dips.'],
@@ -85,7 +85,7 @@ export const STATIONS = [
     ['扫码', 'sǎo mǎ', 'scan the code', 'Next to the QR code on tables and counters. Said as sáo mǎ.'],
     ['支付', 'zhī fù', 'pay', 'The start of 支付宝, Alipay. Set it up before you fly.'],
   ] },
-  { id: 'travel', zh: '出发', en: 'Getting there', sub: 'Planes, trains and the big one', bpm: 112, words: [
+  { id: 'travel', zh: '出发', en: 'Getting there', sub: 'Planes and trains', bpm: 112, words: [
     ['车', 'chē', 'car, vehicle', 'In every word with wheels: 火车 is a train.'],
     ['走', 'zǒu', 'go, walk', 'Say 走吧! “Let’s go!”'],
     ['票', 'piào', 'ticket', 'For trains your passport is the ticket.'],

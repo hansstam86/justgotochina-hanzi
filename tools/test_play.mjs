@@ -20,9 +20,9 @@ async function write(tag) {
     if (!pts) { await p.waitForTimeout(60); continue; }
     if (tag && n === 0) { await p.waitForTimeout(700); await shot(tag + '-a'); }
     await p.mouse.move(...pts[0]); await p.mouse.down();
-    for (let i = 1; i < 9; i++) { await p.mouse.move(...pts[i]); if (tag && i === 5 && n === 3) await shot(tag + '-b'); }
+    for (let i = 1; i < 9; i++) { await p.mouse.move(...pts[i]); if (tag && i === 5 && n === 3) await shot(tag + '-b'); if (tag && i === 5 && await p.evaluate(() => window.zou.run.round === 3 && window.zou.run.k === 2)) await shot(tag + '-c'); }
     await p.mouse.up(); n++;
-    if (n > 200) throw new Error('stuck');
+    if (n > 400) throw new Error('stuck');
     await p.waitForTimeout(30);
   }
   return n;
@@ -37,7 +37,7 @@ async function answer() {
 
 await p.goto(url + '?debug'); await p.waitForTimeout(600); await shot('01menu');
 await p.click('#go'); await p.waitForTimeout(400); await shot('02intro');
-await p.click('#c-btns .btn'); await p.waitForTimeout(200);
+await p.click('#c-btns .key'); await p.waitForTimeout(200);
 console.log('first word, strokes:', await write('03play')); await p.waitForTimeout(300); await shot('04check');
 await answer(); await p.waitForTimeout(300); await shot('05result');
 await p.click('#card-x'); await p.waitForTimeout(200); await shot('06station');
@@ -45,24 +45,24 @@ let total = 0; const t0 = Date.now();
 for (let i = 1; i < +count; i++) {
   if (await p.isVisible('#card')) await p.click('#card-x');
   await p.click('[data-home]'); await p.waitForSelector('#menu:not([hidden])');
-  await p.click(`[data-s="${Math.floor(i / 10)}"]`); await p.click(`[data-w="${i}"]`); await p.click('#c-btns .btn'); await p.waitForTimeout(80);
-  total += await write(i === 46 ? '07thanks' : null); await answer();
+  await p.click(`[data-s="${Math.floor(i / 10)}"]`); await p.click(`[data-w="${i}"]`); await p.click('#c-btns .key'); await p.waitForTimeout(80);
+  total += await write(i === 46 || i === +count - 1 ? '07word' : null); await answer();
 }
 console.log('other words, strokes:', total, 'seconds:', Math.round((Date.now() - t0) / 1000));
 await shot('08last'); await p.click('#card-x'); await p.click('#test'); await p.waitForTimeout(200); await shot('09test');
 for (let k = 0; k < 10; k++) {
+  await p.waitForFunction(k => document.querySelector('#c-pos').textContent.includes(`${k} of 10`), k + 1);
   await p.evaluate(() => {
-    const el = document.querySelector('#c-body'), A = window.zou.ALL, big = el.querySelector('.big')?.textContent, q = el.querySelector('.q').textContent, say = el.querySelector('[data-say]')?.dataset.say;
-    const w = big ? A.find(w => w.zh === big) : say ? A[+say] : A.find(w => q.includes(`“${w.en}”`));
-    [...el.querySelectorAll('.opts button')].find(b => b.textContent === (big ? w.en : w.zh)).click();
+    const el = document.querySelector('#c-body'), A = window.zou.ALL, big = [...el.querySelectorAll('canvas')].find(c => !c.closest('.opts'))?.dataset.zh, q = el.querySelector('.q').textContent, say = el.querySelector('[data-say]')?.dataset.say;
+    const w = big ? A.find(w => w.zh === big) : say ? A[+say] : A.find(w => q.includes(`"${w.en}"`));
+    [...el.querySelectorAll('.opts button')].find(b => big ? b.textContent === w.en : b.firstChild.dataset.zh === w.zh).click();
   });
-  await p.waitForTimeout(1100);
 }
-await shot('10stamp'); await p.click('text=Back to the words'); await p.click('[data-home]'); await p.waitForTimeout(200); await shot('11done', { fullPage: true });
+await p.waitForSelector('.bigstamp'); await p.waitForTimeout(500); await shot('10stamp'); await p.click('text=Back to the words'); await p.click('[data-home]'); await p.waitForTimeout(200); await shot('11done', { fullPage: true });
 await p.reload(); await p.waitForTimeout(2000);
 console.log('after reload:', await p.textContent('#tally'), '|', await p.textContent('#offline'));
-await ctx.setOffline(true); await p.reload(); await p.waitForTimeout(500);
-await p.click('#go'); await p.click('#c-btns .btn'); await p.waitForTimeout(500);
+await ctx.setOffline(true); await p.reload(); await p.waitForTimeout(700);
+await p.click('#go'); await p.click('#c-btns .key'); await p.waitForTimeout(500);
 console.log('offline, game opens:', await p.isVisible('#play'));
 console.log('errors:', [...new Set(errors)]);
 await browser.close();
