@@ -1,6 +1,6 @@
 # Zou! 走
 
-A free music game for a first trip to China: write 80 everyday words on the beat. Lives at https://hanzi.justgotochina.com
+A free music game for a first trip to China: write 240 everyday words on the beat, on six metro lines. Lives at https://hanzi.justgotochina.com
 
 Plain HTML, CSS and JavaScript, no build step, no outside requests, no tracking. The first visit saves everything on the phone, so it works offline.
 
@@ -13,6 +13,6 @@ Plain HTML, CSS and JavaScript, no build step, no outside requests, no tracking.
 
 ## Credits and licences
 - Idea inspired by [Gongchang](https://guv.sh/gongchang/) by the guv team. No code, words or design taken from it.
-- `audio/`: Yue Tan, Chen Wang, Nicolas Vion, Hugo Pierre Lopez, [Audio-CMN](https://github.com/hugolpz/audio-cmn), CC BY-SA 4.0. Trimmed and levelled; 你好, 扫码, 高铁, 手机 and 中国 are joined from single syllables. These files stay CC BY-SA 4.0.
+- `audio/`: Yue Tan, Chen Wang, Nicolas Vion, Hugo Pierre Lopez, [Audio-CMN](https://github.com/hugolpz/audio-cmn), CC BY-SA 4.0. Trimmed and levelled; 31 words (mostly city names) are joined from single syllables. These files stay CC BY-SA 4.0.
 - `data/strokes.json`: Make Me a Hanzi via hanzi-writer-data, Arphic Public License (`licenses/ARPHICPL.TXT`).
 - `fonts/`: Fusion Pixel (subset, `licenses/FusionPixel-OFL.txt`) and Space Grotesk (`licenses/SpaceGrotesk-OFL.txt`), SIL Open Font License.

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zǒu! 走 · Learn everyday Chinese characters before you go</title>
-<meta name="description" content="A free music game for your first trip to China. Trace 80 everyday Chinese characters and words on the beat: exit, toilet, not spicy, how much. Works offline.">
+<meta name="description" content="A free music game for your first trip to China. Trace 240 everyday Chinese words on the beat: exit, toilet, not spicy, how much. Works offline.">
 <meta name="theme-color" content="#d9d3c1">
 <link rel="canonical" href="https://hanzi.justgotochina.com/">
 <meta property="og:title" content="Zǒu! 走 · Learn to read China before you land">
-<meta property="og:description" content="Trace 80 everyday Chinese words on the beat. Free, on your phone, works offline.">
+<meta property="og:description" content="Trace 240 everyday Chinese words on the beat. Free, on your phone, works offline.">
 <meta property="og:image" content="https://hanzi.justgotochina.com/og.png">
 <meta property="og:url" content="https://hanzi.justgotochina.com/">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,10 +25,11 @@
   <header class="brand">
     <p class="small"><a href="https://justgotochina.com/">just go to china</a></p>
     <h1><canvas id="logo" width="40" height="40" class="px" aria-hidden="true"></canvas>Zǒu!</h1>
-    <p class="lede">Learn to read China before you land. Write 80 everyday words to the beat, one metro stop at a time.</p>
+    <p class="lede">Learn to read China before you land. Write everyday words to the beat, one metro stop at a time.</p>
   </header>
   <button class="key red" id="go" type="button"></button>
-  <section class="lcd"><p class="status"><span id="tally"></span><span id="count"></span></p><ol class="line" id="line"></ol></section>
+  <section class="lcd"><p class="status"><span id="tally"></span><span id="count"></span></p><ul class="routes" id="lines"></ul></section>
+  <section class="lcd" id="stops"><h2 class="status" id="line-name"></h2><ol class="line" id="line"></ol></section>
   <footer class="help">
     <details><summary>How to play</summary>
       <p>Put your finger on the blinking square and follow the stroke. Lift when the ring closes, on the beat. Your streak brings in more music.</p>
@@ -41,7 +42,7 @@
       <p>The same sound means different things depending on your voice. <b>mā</b> stays high. <b>má</b> rises, like asking “what?”. <b>mǎ</b> dips low. <b>mà</b> falls, like “stop!”. <b>ma</b>, without a mark, is short and light.</p></details>
     <details><summary>Credits</summary>
       <p>Made by <a href="https://justgotochina.com/">just go to china</a>. Inspired by <a href="https://guv.sh/gongchang/" rel="noopener">Gongchang</a>, the factory-words game by the guv team.</p>
-      <p>Voices: Yue Tan and Chen Wang, from <a href="https://github.com/hugolpz/audio-cmn" rel="noopener">Audio-CMN</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, trimmed and levelled; five words are joined from single syllables. Stroke data: <a href="https://github.com/skishore/makemeahanzi" rel="noopener">Make Me a Hanzi</a> via hanzi-writer-data, <a href="licenses/ARPHICPL.TXT">Arphic Public License</a>. Fonts: <a href="https://github.com/TakWolf/fusion-pixel-font" rel="noopener">Fusion Pixel</a> (<a href="licenses/FusionPixel-OFL.txt">OFL</a>, cut down to the characters used here) and Space Grotesk (<a href="licenses/SpaceGrotesk-OFL.txt">OFL</a>).</p>
+      <p>Voices: Yue Tan and Chen Wang, from <a href="https://github.com/hugolpz/audio-cmn" rel="noopener">Audio-CMN</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>, trimmed and levelled; 31 words are joined from single syllables. Stroke data: <a href="https://github.com/skishore/makemeahanzi" rel="noopener">Make Me a Hanzi</a> via hanzi-writer-data, <a href="licenses/ARPHICPL.TXT">Arphic Public License</a>. Fonts: <a href="https://github.com/TakWolf/fusion-pixel-font" rel="noopener">Fusion Pixel</a> (<a href="licenses/FusionPixel-OFL.txt">OFL</a>, cut down to the characters used here) and Space Grotesk (<a href="licenses/SpaceGrotesk-OFL.txt">OFL</a>).</p>
       <p>No account, no ads, no tracking. Your progress stays on this device. <button class="link" id="reset" type="button">Erase my progress</button></p></details>
   </footer>
 </main>

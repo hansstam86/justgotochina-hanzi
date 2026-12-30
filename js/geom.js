@@ -21,7 +21,7 @@ export class Trace {
     let best = 9, bi = 0; const n = this.m.pts.length, max = Math.ceil(n * 0.35);
     for (let i = 0; i < max; i++) { const d = Math.hypot(this.m.pts[i][0] - x, this.m.pts[i][1] - y); if (d < best) { best = d; bi = i; } }
     const e = this.m.pts[n - 1], s = this.m.pts[0], nearEnd = Math.hypot(e[0] - x, e[1] - y) < Math.hypot(s[0] - x, s[1] - y);
-    this.on = best < 0.16 && !(nearEnd && this.m.len < 0.4); this.p = 0; this.stray = 0; this.last = [x, y];
+    this.on = best < 0.16 && !(nearEnd && this.m.len > 0.15 && this.m.len < 0.4); this.p = 0; this.stray = 0; this.last = [x, y];
     return this.on;
   }
   move(x, y) {

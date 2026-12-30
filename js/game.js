@@ -1,4 +1,4 @@
-import { STATIONS, ALL } from './words.js';
+import { LINES, STATIONS, ALL } from './words.js';
 import { at, Trace } from './geom.js';
 import { N, C, glyph, setData, hasData, paint, pix, Panel } from './lcd.js';
 import { Sound } from './sound.js';
@@ -8,12 +8,15 @@ const idx = (si, wi) => si * 10 + wi;
 const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // ---------- progress ----------
-const KEY = 'zou1'; let save = { stars: {}, stamps: {}, music: true, taught: false };
+const KEY = 'zou1'; let save = { stars: {}, stamps: {}, music: true, taught: false, line: 0 };
 try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* private mode: play without saving */ }
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* same */ } };
 const learned = () => ALL.filter((_, i) => save.stars[i]).length;
 const inStation = (si) => STATIONS[si].words.filter((_, wi) => save.stars[idx(si, wi)]).length;
-const nextWord = () => { const i = ALL.findIndex((_, i) => !save.stars[i]); return i; };
+const lineOf = (i) => STATIONS[Math.floor(i / 10)].li, last = (li) => (LINES[li].from + LINES[li].n) * 10 - 1;
+const inLine = (li) => { let n = 0; for (let i = LINES[li].from * 10; i <= last(li); i++) if (save.stars[i]) n++; return n; };
+/** First word not written yet: on the open line, else anywhere. */
+const nextWord = () => { for (let i = LINES[save.line].from * 10; i <= last(save.line); i++) if (!save.stars[i]) return i; return ALL.findIndex((_, i) => !save.stars[i]); };
 
 // ---------- helpers ----------
 const plain = (t) => t.replace(/[“”]/g, '"').replace(/[‘’]/g, "'"); // curly quotes are double width in the pixel font
@@ -33,21 +36,25 @@ const home = () => history.state?.s ? history.back() : menu();
 function menu() {
   const n = learned(), nx = nextWord();
   $('go').textContent = n === 0 ? 'Start with one stroke' : nx < 0 ? 'Practise a word' : `Next word: ${ALL[nx].en}`;
-  $('tally').textContent = n === 0 ? 'Sound on!' : n === 80 ? 'All 80! Go to China.' : 'Words written'; $('count').textContent = `${n}/80`;
-  $('line').innerHTML = STATIONS.map((s, si) => {
-    const k = inStation(si);
-    return `<li class="${k === 10 ? 'done' : k ? 'some' : ''}"><button class="stop" type="button" data-s="${si}"><span class="dot">${si + 1}</span><span class="tx"><b>${s.en}</b><small>${s.sub}</small></span>${save.stamps[si] ? `<span class="n inv" lang="zh-CN" aria-label="Test passed">通过</span>` : `<span class="n">${k}/10</span>`}</button></li>`;
+  $('tally').textContent = n === 0 ? 'Sound on!' : n === ALL.length ? 'All of them! Go to China.' : 'Words written'; $('count').textContent = `${n}/${ALL.length}`;
+  $('lines').innerHTML = LINES.map((l, li) => `<li><button type="button" data-l="${li}" aria-pressed="${li === save.line}"><span class="ln">${li + 1}</span><b>${l.en}</b><span class="n">${inLine(li)}/${l.n * 10}</span></button></li>`).join('');
+  const l = LINES[save.line];
+  $('line-name').textContent = `Line ${save.line + 1}: ${l.en}`;
+  $('line').innerHTML = STATIONS.slice(l.from, l.from + l.n).map((s, x) => {
+    const si = l.from + x, c = inStation(si);
+    return `<li class="${c === 10 ? 'done' : c ? 'some' : ''}"><button class="stop" type="button" data-s="${si}"><span class="dot">${s.no}</span><span class="tx"><b>${s.en}</b><small>${s.sub}</small></span>${save.stamps[si] ? `<span class="n inv" lang="zh-CN" aria-label="Test passed">通过</span>` : `<span class="n">${c}/10</span>`}</button></li>`;
   }).join('');
   show('menu');
 }
+$('lines').onclick = (e) => { const b = e.target.closest('[data-l]'); if (!b) return; save.line = +b.dataset.l; store(); menu(); $('stops').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); };
 $('line').onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) station(+b.dataset.s); };
-$('go').onclick = () => { const i = nextWord(); intro(i < 0 ? Math.floor(Math.random() * 80) : i); };
+$('go').onclick = () => { const i = nextWord(); intro(i < 0 ? Math.floor(Math.random() * ALL.length) : i); };
 let sure = false;
-$('reset').onclick = (e) => { if (!sure) { sure = true; e.target.textContent = 'Tap again to erase everything'; return; } sure = false; save = { stars: {}, stamps: {}, music: save.music, taught: false }; store(); e.target.textContent = 'Erase my progress'; menu(); };
+$('reset').onclick = (e) => { if (!sure) { sure = true; e.target.textContent = 'Tap again to erase everything'; return; } sure = false; save = { stars: {}, stamps: {}, music: save.music, taught: false, line: 0 }; store(); e.target.textContent = 'Erase my progress'; menu(); };
 
 // ---------- station ----------
 async function station(si) {
-  curStation = si; const s = STATIONS[si]; await strokes();
+  curStation = si; const s = STATIONS[si]; if (save.line !== s.li) { save.line = s.li; store(); } await strokes();
   $('st-en').textContent = s.en; $('st-zh').textContent = s.zh;
   $('words').innerHTML = s.words.map((_, wi) => { const w = ALL[idx(si, wi)]; return `<li class="${len(w)}"><button type="button" data-w="${idx(si, wi)}"><span class="g">${pix(w.zh, 44, 1)}</span><span><span class="en">${plain(w.en)}</span><span class="py">${w.py}</span></span><span class="stars" aria-label="${save.stars[idx(si, wi)] || 0} of 3 stars">${stars(save.stars[idx(si, wi)] || 0)}</span></button></li>`; }).join('');
   $('words').style.setProperty('--g', Math.max(...s.words.map(w => w[0].length)) * 44 + 'px');
@@ -179,7 +186,7 @@ function draw() {
 }
 
 // ---------- quick check after writing ----------
-const CLASH = [['元', '块']]; // same meaning, never offered against each other
+const CLASH = [['元', '块'], ['他', '她']]; // same meaning or same sound, never offered against each other
 function wrong(i, n) {
   const w = ALL[i], bad = (o) => o.zh === w.zh || o.en === w.en || CLASH.some(c => c.includes(o.zh) && c.includes(w.zh)), near = STATIONS[w.si].words.map((_, k) => ALL[idx(w.si, k)]).filter(o => !bad(o));
   const same = shuffle(near.filter(o => o.zh.length === w.zh.length)), rest = shuffle(near.filter(o => o.zh.length !== w.zh.length));
@@ -201,7 +208,7 @@ function check() { const r = run, w = r.w; const res = { i: r.i, q: r.q / r.hits
 
 function result({ i, q, best, total }, ok) {
   const w = ALL[i], n = q >= 0.78 && ok ? 3 : q >= 0.58 ? 2 : 1; save.stars[i] = Math.max(save.stars[i] || 0, n); store(); sound.win();
-  const full = inStation(w.si) === 10 && !save.stamps[w.si], nx = i + 1 < 80 ? i + 1 : null;
+  const full = inStation(w.si) === 10 && !save.stamps[w.si], nx = i < last(lineOf(i)) ? i + 1 : null;
   const btns = [];
   if (full) btns.push(['Take the sign test', () => test(w.si), true]);
   else if (nx !== null) btns.push([`Next: ${ALL[nx].en}`, () => intro(nx), true]);
@@ -216,13 +223,13 @@ function test(si) {
   const finish = () => {
     const pass = right >= 8; if (pass) { save.stamps[si] = 1; store(); sound.win(); }
     const s = STATIONS[si], n = Object.keys(save.stamps).length, btns = [];
-    if (pass && si < 7) btns.push([`Next stop: ${STATIONS[si + 1].en}`, () => station(si + 1), true]);
+    const more = si + 1 < STATIONS.length && STATIONS[si + 1].li === s.li; if (pass && more) btns.push([`Next stop: ${STATIONS[si + 1].en}`, () => station(si + 1), true]);
     if (!pass) btns.push(['Try the test again', () => test(si), true]);
-    if (pass) btns.push(['Share my stamp', share, si === 7]);
+    if (pass) btns.push(['Share my stamp', share, !more]);
     btns.push(['Back to the words', () => station(si)]);
-    card(s.en, pass ? `<div class="bigstamp thump"><b lang="zh-CN">通过</b><span>${s.en}</span></div><p class="q">${right} of 10. You passed!</p><p class="note">${n === 8 ? 'All eight stamps. Now book the flight.' : `通过 means “passed”. You have ${n} of 8 stamps.`}</p>` : `<p class="q">${right} of 10. You need 8 for the stamp.</p><p class="note">Write the ones you missed once more, then come back.</p>`, btns);
+    card(s.en, pass ? `<div class="bigstamp thump"><b lang="zh-CN">通过</b><span>${s.en}</span></div><p class="q">${right} of 10. You passed!</p><p class="note">${n === STATIONS.length ? 'Every stamp on the map. Now book the flight.' : !more ? `End of the line: ${LINES[s.li].en}. Pick another one in the menu.` : `通过 means “passed”. You have ${n} of ${STATIONS.length} stamps.`}</p>` : `<p class="q">${right} of 10. You need 8 for the stamp.</p><p class="note">Write the ones you missed once more, then come back.</p>`, btns);
     async function share(e) {
-      const text = `I can read ${learned()} Chinese words and have ${n} of 8 stamps in Zǒu! 走`, url = 'https://hanzi.justgotochina.com/';
+      const text = `I can read ${learned()} Chinese words and have ${n} of ${STATIONS.length} stamps in Zǒu! 走`, url = 'https://hanzi.justgotochina.com/';
       try { if (navigator.share) await navigator.share({ text, url }); else { await navigator.clipboard.writeText(`${text} ${url}`); e.target.textContent = 'Copied, paste it anywhere'; } } catch { /* closed the share sheet */ }
     }
   };
